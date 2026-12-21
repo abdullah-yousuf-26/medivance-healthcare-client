@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-brand-primary: #343ca5;
+  --color-brand-primary-hover: #282f86;
+  --color-brand-accent: #dbe8ff;
+  --color-brand-background: #f7f9ff;
+  --color-brand-ink: #1b2340;
+  --color-brand-muted: #4f5d7e;
+  --color-brand-border: #cdd9f2;
+
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-heading: "Manrope Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-accent);
+    color: var(--color-brand-ink);
+  }
+}
