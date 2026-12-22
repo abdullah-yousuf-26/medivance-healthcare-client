@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import RequestAppointment from "./request-appointment";
 
 type AvailableSlot = {
   id: string;
@@ -75,6 +76,7 @@ async function SlotList({ specialistId }: { specialistId: string }) {
               <div className="text-sm sm:text-right">
                 <p className="font-semibold text-brand-ink">{slot.mode}</p>
                 <p className="mt-1 font-bold text-brand-primary">৳{feeFormat.format(slot.fee)}</p>
+                <RequestAppointment slotId={slot.id} />
               </div>
             </li>
           );

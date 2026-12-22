@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -40,6 +41,12 @@ async function AccountDetails() {
         <div><dt className="text-sm text-brand-muted">Email</dt><dd className="break-all">{user.email}</dd></div>
         <div><dt className="text-sm text-brand-muted">Role</dt><dd>{user.role === "user" ? "Patient" : user.role}</dd></div>
       </dl>
+      <Link
+        href="/my-appointments"
+        className="mt-5 inline-block rounded-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-primary"
+      >
+        My appointments
+      </Link>
       <SignOutButton />
     </>
   );
