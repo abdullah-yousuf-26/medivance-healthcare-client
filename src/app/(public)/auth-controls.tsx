@@ -40,13 +40,15 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     const name = String(form.get("name") ?? "").trim();
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
+    const image = String(form.get("image") ?? "").trim();
+    const accountType = form.get("accountType") === "operator" ? "operator" : "patient";
 
     setError("");
     setPending(true);
 
     try {
       const result = isRegistration
-        ? await authClient.signUp.email({ name, email, password })
+        ? await authClient.signUp.email({ name, email, password, accountType, image: image || undefined })
         : await authClient.signIn.email({ email, password });
 
       if (result.error) {
@@ -89,9 +91,22 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         />
       </label>
       {isRegistration && (
-        <p id="password-requirements" className="text-sm text-brand-muted">
-          Use at least 6 characters, with an uppercase and a lowercase letter.
-        </p>
+        <>
+          <p id="password-requirements" className="text-sm text-brand-muted">
+            Use at least 6 characters, with an uppercase and a lowercase letter.
+          </p>
+          <div>
+            <label htmlFor="account-type" className="text-sm font-semibold">Account type</label>
+            <select id="account-type" name="accountType" defaultValue="patient" className={inputClass}>
+              <option value="patient">Patient</option>
+              <option value="operator">Operator (Doctor or clinic)</option>
+            </select>
+          </div>
+          <label className="text-sm font-semibold">
+            Profile image URL (optional)
+            <input type="url" name="image" placeholder="https://" maxLength={512} className={inputClass} />
+          </label>
+        </>
       )}
       {error && <p role="alert" className="rounded-lg bg-brand-accent p-3 text-sm">{error}</p>}
       <button type="submit" disabled={pending} className={buttonClass}>

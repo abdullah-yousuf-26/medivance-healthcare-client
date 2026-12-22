@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Register | MediVance Healthcare" };
 export default function RegisterPage() {
   return (
     <section aria-labelledby="register-heading" className="mx-auto max-w-md rounded-3xl border border-brand-border bg-white p-6 sm:p-8">
-      <h1 id="register-heading" className="text-3xl font-extrabold">Create a patient account</h1>
+      <h1 id="register-heading" className="text-3xl font-extrabold">Create an account</h1>
       <AuthForm mode="register" />
       <p className="mt-5 text-sm text-brand-muted">
         Already registered?{" "}

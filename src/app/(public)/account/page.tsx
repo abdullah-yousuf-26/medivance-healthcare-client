@@ -34,19 +34,27 @@ async function AccountDetails() {
     return <p role="alert" className="mt-4">Account temporarily unavailable. Refresh to try again.</p>;
   }
 
+  const dashboards: Record<string, { role: string; href: string; label: string } | undefined> = {
+    user: { role: "Patient", href: "/my-appointments", label: "My appointments" },
+    operator: { role: "Operator", href: "/dashboard/operator", label: "Operator dashboard" },
+  };
+  const dashboard = dashboards[user.role];
+
   return (
     <>
       <dl className="mt-5 grid gap-3">
         <div><dt className="text-sm text-brand-muted">Name</dt><dd>{user.name}</dd></div>
         <div><dt className="text-sm text-brand-muted">Email</dt><dd className="break-all">{user.email}</dd></div>
-        <div><dt className="text-sm text-brand-muted">Role</dt><dd>{user.role === "user" ? "Patient" : user.role}</dd></div>
+        <div><dt className="text-sm text-brand-muted">Role</dt><dd>{dashboard?.role ?? user.role}</dd></div>
       </dl>
-      <Link
-        href="/my-appointments"
-        className="mt-5 inline-block rounded-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-primary"
-      >
-        My appointments
-      </Link>
+      {dashboard && (
+        <Link
+          href={dashboard.href}
+          className="mt-5 inline-block rounded-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-primary"
+        >
+          {dashboard.label}
+        </Link>
+      )}
       <SignOutButton />
     </>
   );
