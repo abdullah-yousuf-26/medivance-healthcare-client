@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccountLinks } from "./auth-controls";
 import { useEffect, useRef, useState } from "react";
 import { Brand, publicLinks } from "./site-navigation";
 
@@ -28,7 +29,7 @@ export default function SiteHeader() {
         <div className="flex min-h-16 items-center justify-between gap-3">
           <Brand onNavigate={() => setMenuOpen(false)} />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
             {publicLinks.map(({ href, label }) => (
               <Link
                 key={href}
@@ -38,6 +39,7 @@ export default function SiteHeader() {
                 {label}
               </Link>
             ))}
+            <AccountLinks />
           </nav>
 
           <button
@@ -46,7 +48,7 @@ export default function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="min-h-11 rounded-lg border border-brand-border px-3 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-brand-primary md:hidden"
+            className="min-h-11 rounded-lg border border-brand-border px-3 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-brand-primary lg:hidden"
           >
             {menuOpen ? "Close menu" : "Menu"}
           </button>
@@ -56,7 +58,7 @@ export default function SiteHeader() {
           id="mobile-navigation"
           aria-label="Mobile navigation"
           hidden={!menuOpen}
-          className="border-t border-brand-border py-2 md:hidden"
+          className="border-t border-brand-border py-2 lg:hidden"
         >
           {publicLinks.map(({ href, label }) => (
             <Link
@@ -68,6 +70,9 @@ export default function SiteHeader() {
               {label}
             </Link>
           ))}
+          <div className="border-t border-brand-border px-2 pt-3 pb-1">
+            <AccountLinks onNavigate={() => setMenuOpen(false)} />
+          </div>
         </nav>
       </div>
     </header>
