@@ -37,6 +37,7 @@ async function AccountDetails() {
   const dashboards: Record<string, { role: string; href: string; label: string } | undefined> = {
     user: { role: "Patient", href: "/my-appointments", label: "My appointments" },
     operator: { role: "Operator", href: "/dashboard/operator", label: "Operator dashboard" },
+    admin: { role: "Admin", href: "/dashboard/admin", label: "Admin dashboard" },
   };
   const dashboard = dashboards[user.role];
 

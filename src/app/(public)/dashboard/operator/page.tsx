@@ -82,11 +82,20 @@ function OperatorProfileForm({ defaultName }: { defaultName: string }) {
 
   return (
     <>
-      <p className="mt-2 text-brand-muted">Save the specialist details that will be reviewed for verification.</p>
+      <p className="mt-2 text-brand-muted">Submit your specialist details for verification.</p>
       {profile && (
         <p className="mt-4 text-sm">
           Verification status <strong className="rounded-full bg-brand-accent px-3 py-1 text-brand-primary">{profile.verificationStatus}</strong>
         </p>
+      )}
+
+      {profile?.verificationStatus === "Approved" && (
+        <p className="mt-3 text-sm text-brand-muted">
+          Your profile is in the specialist directory. Saving sends it back for review and temporarily removes the listing.
+        </p>
+      )}
+      {profile?.verificationStatus === "Rejected" && (
+        <p className="mt-3 text-sm text-brand-muted">Update your details and save to submit the profile again.</p>
       )}
 
       <form method="post" onSubmit={saveProfile} onChange={() => setSaved(false)} className="mt-6">
