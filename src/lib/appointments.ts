@@ -9,6 +9,7 @@ export type Appointment = {
   fee: number;
   mode: "Online" | "In person";
   status: "Pending" | "Confirmed" | "Completed" | "Cancelled";
+  paymentStatus?: "In progress" | "Paid" | "Review";
 };
 
 export function appointmentRequest<T>(path = "", init: RequestInit = {}): Promise<T> {
