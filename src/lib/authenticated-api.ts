@@ -1,6 +1,6 @@
 import { authClient } from "./auth-client";
 
-export async function authenticatedRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function authenticatedFetch(path: string, init: RequestInit = {}): Promise<Response> {
   const { data, error } = await authClient.token();
 
   if (error || !data?.token) {
@@ -11,13 +11,16 @@ export async function authenticatedRequest<T>(path: string, init: RequestInit = 
   headers.set("Authorization", `Bearer ${data.token}`);
   if (init.body) headers.set("Content-Type", "application/json");
 
-  const response = await fetch(path, {
+  return fetch(path, {
     ...init,
     headers,
     credentials: "omit",
     cache: "no-store",
   });
+}
 
+export async function authenticatedRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await authenticatedFetch(path, init);
   const body = (await response.json().catch(() => null)) as (T & { message?: string }) | null;
 
   if (!response.ok || !body) {

@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
         destination: `${apiUrl}/api/payments/:path*`,
       },
       {
+        source: "/api/patient/:path*",
+        destination: `${apiUrl}/api/patient/:path*`,
+      },
+      {
         source: "/api/operator/:path*",
         destination: `${apiUrl}/api/operator/:path*`,
       },

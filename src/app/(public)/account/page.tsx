@@ -1,31 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { loadAccount } from "../../../lib/load-account";
 import { SignOutButton } from "../auth-controls";
 
 export const metadata: Metadata = { title: "My Account | MediVance Healthcare" };
-
-type Account = { name: string; email: string; role: string };
-
-async function loadAccount() {
-  const cookie = (await headers()).get("cookie");
-  if (!cookie) redirect("/login");
-
-  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/+$/, "");
-  const response = await fetch(`${apiUrl}/api/account`, {
-    headers: { cookie },
-    cache: "no-store",
-    signal: AbortSignal.timeout(5000),
-  }).catch(() => null);
-
-  if (response?.status === 401) redirect("/login");
-  if (!response?.ok) return null;
-
-  const data = (await response.json()) as { user: Account };
-  return data.user;
-}
 
 async function AccountDetails() {
   const user = await loadAccount();
@@ -35,7 +14,7 @@ async function AccountDetails() {
   }
 
   const dashboards: Record<string, { role: string; href: string; label: string } | undefined> = {
-    user: { role: "Patient", href: "/my-appointments", label: "My appointments" },
+    user: { role: "Patient", href: "/dashboard/patient", label: "Patient dashboard" },
     operator: { role: "Operator", href: "/dashboard/operator", label: "Operator dashboard" },
     admin: { role: "Admin", href: "/dashboard/admin", label: "Admin dashboard" },
   };
