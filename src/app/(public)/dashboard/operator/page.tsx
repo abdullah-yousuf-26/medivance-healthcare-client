@@ -90,9 +90,17 @@ function OperatorProfileForm({ defaultName }: { defaultName: string }) {
       )}
 
       {profile?.verificationStatus === "Approved" && (
-        <p className="mt-3 text-sm text-brand-muted">
-          Your profile is in the specialist directory. Saving sends it back for review and temporarily removes the listing.
-        </p>
+        <div className="mt-4">
+          <Link
+            href="/dashboard/operator/schedule"
+            className="inline-flex min-h-10 items-center rounded-lg bg-brand-primary px-4 text-sm font-semibold text-white hover:bg-brand-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+          >
+            Manage schedule
+          </Link>
+          <p className="mt-3 text-sm text-brand-muted">
+            Your profile is in the specialist directory. Saving sends it back for review and temporarily removes the listing.
+          </p>
+        </div>
       )}
       {profile?.verificationStatus === "Rejected" && (
         <p className="mt-3 text-sm text-brand-muted">Update your details and save to submit the profile again.</p>

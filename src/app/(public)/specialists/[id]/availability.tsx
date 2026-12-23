@@ -8,6 +8,7 @@ type AvailableSlot = {
   mode: "Online" | "In person";
   fee: number;
   isDemo?: boolean;
+  clinic?: string;
 };
 
 const timeZone = "Asia/Dhaka";
@@ -75,6 +76,9 @@ async function SlotList({ specialistId }: { specialistId: string }) {
               </div>
               <div className="text-sm sm:text-right">
                 <p className="font-semibold text-brand-ink">{slot.mode}</p>
+                {slot.mode === "In person" && slot.clinic && (
+                  <p className="mt-1 break-words text-brand-muted">{slot.clinic}</p>
+                )}
                 <p className="mt-1 font-bold text-brand-primary">৳{feeFormat.format(slot.fee)}</p>
                 <RequestAppointment slotId={slot.id} />
               </div>
