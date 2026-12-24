@@ -89,6 +89,12 @@ function OperatorProfileForm({ defaultName }: { defaultName: string }) {
         </p>
       )}
 
+      <Link
+        href="/dashboard/operator/patients"
+        className="mt-4 inline-flex min-h-10 items-center rounded-lg border border-brand-border px-4 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-brand-primary"
+      >
+        My patients
+      </Link>
       {profile?.verificationStatus === "Approved" && (
         <div className="mt-4">
           <Link

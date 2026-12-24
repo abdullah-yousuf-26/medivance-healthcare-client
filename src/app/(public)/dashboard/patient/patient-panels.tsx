@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { authenticatedFetch, authenticatedRequest } from "../../../../lib/authenticated-api";
+import { authenticatedRequest } from "../../../../lib/authenticated-api";
+import { downloadPdf } from "../../../../lib/download-pdf";
 import AppointmentsPanel from "../../my-appointments/appointments-panel";
 
 type PaymentEntry = {
@@ -66,20 +67,10 @@ function PaymentHistory({ refresh }: { refresh: number }) {
     setError("");
 
     try {
-      const response = await authenticatedFetch(`/api/patient/payments/${encodeURIComponent(id)}/receipt`);
-      if (!response.ok || !response.headers.get("content-type")?.includes("application/pdf")) {
-        const body = await response.json().catch(() => null) as { message?: string } | null;
-        throw new Error(body?.message || "Could not download this receipt.");
-      }
-
-      const downloadUrl = URL.createObjectURL(await response.blob());
-      const link = document.createElement("a");
-      link.href = downloadUrl;
-      link.download = `MediVance-Receipt-${id}.pdf`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60_000);
+      await downloadPdf(
+        `/api/patient/payments/${encodeURIComponent(id)}/receipt`,
+        `MediVance-Receipt-${id}.pdf`,
+      );
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Could not download this receipt.");
     } finally {

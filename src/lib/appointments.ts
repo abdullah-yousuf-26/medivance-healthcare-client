@@ -8,7 +8,10 @@ export type Appointment = {
   endsAt: string;
   fee: number;
   mode: "Online" | "In person";
-  status: "Pending" | "Confirmed" | "Completed" | "Cancelled";
+  status: "Pending" | "Confirmed" | "In progress" | "Completed" | "Cancelled";
+  symptoms?: string;
+  notesAvailable?: boolean;
+  prescriptionAvailable?: boolean;
   paymentStatus?: "In progress" | "Paid" | "Review";
 };
 

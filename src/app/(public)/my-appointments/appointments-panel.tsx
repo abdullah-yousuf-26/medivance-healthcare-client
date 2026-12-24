@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { appointmentRequest, type Appointment } from "../../../lib/appointments";
 import { authenticatedRequest } from "../../../lib/authenticated-api";
+import ConsultationDetails from "./consultation-details";
 
 const dateFormat = new Intl.DateTimeFormat("en-BD", {
   timeZone: "Asia/Dhaka",
@@ -92,8 +93,8 @@ export default function AppointmentsPanel({ onUpdated }: { onUpdated?: () => voi
   const history: Appointment[] = [];
 
   for (const appointment of appointments ?? []) {
-    const active = (appointment.status === "Pending" || appointment.status === "Confirmed") &&
-      Date.parse(appointment.endsAt) > now;
+    const active = appointment.status === "In progress" ||
+      ((appointment.status === "Pending" || appointment.status === "Confirmed") && Date.parse(appointment.endsAt) > now);
     (active ? upcoming : history).push(appointment);
   }
 
@@ -176,6 +177,7 @@ export default function AppointmentsPanel({ onUpdated }: { onUpdated?: () => voi
                       )}
                     </div>
                   )}
+                  <ConsultationDetails appointment={appointment} />
                 </li>
               );
             })}
