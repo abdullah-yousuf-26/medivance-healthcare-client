@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { authenticatedRequest } from "../../../../lib/authenticated-api";
 import { authClient } from "../../../../lib/auth-client";
+import LicenseUpload from "./license-upload";
 
 type OperatorProfile = {
   name: string;
@@ -118,6 +119,18 @@ function OperatorProfileForm({ defaultName }: { defaultName: string }) {
         <p className="mt-3 text-sm text-brand-muted">Update your details and save to submit the profile again.</p>
       )}
 
+      {profile && (
+      <LicenseUpload
+        key={profile.licenseNumber}
+        isApproved={profile.verificationStatus === "Approved"}
+        onUploaded={() => {
+          setSaved(false);
+          setProfile((current) =>
+            current ? { ...current, verificationStatus: "Pending" } : current
+          );
+        }}
+      />
+      )}
       <form method="post" onSubmit={saveProfile} onChange={() => setSaved(false)} className="mt-6">
         <fieldset disabled={saving} className="grid gap-4 sm:grid-cols-2">
           <legend className="mb-4 text-xl font-bold">Specialist profile</legend>

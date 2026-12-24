@@ -9,7 +9,7 @@ export async function authenticatedFetch(path: string, init: RequestInit = {}): 
 
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${data.token}`);
-  if (init.body) headers.set("Content-Type", "application/json");
+  if (init.body && !headers.has("Content-Type")) headers.set("Content-Type", "application/json");
 
   return fetch(path, {
     ...init,

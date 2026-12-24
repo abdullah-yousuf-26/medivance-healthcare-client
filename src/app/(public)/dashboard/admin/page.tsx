@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { authenticatedRequest } from "../../../../lib/authenticated-api";
 import { authClient } from "../../../../lib/auth-client";
+import { downloadPdf } from "../../../../lib/download-pdf";
 
 type ReviewProfile = {
   id: string;
@@ -15,6 +16,7 @@ type ReviewProfile = {
   licenseNumber: string;
   fee: number;
   modes: string[];
+  documentUploadedAt: string | null;
 };
 
 const queuePath = "/api/admin/operators";
@@ -49,6 +51,18 @@ function VerificationQueue() {
     setRequestNumber((number) => number + 1);
   }
 
+  async function readLicense(profile: ReviewProfile) {
+    setSaving(true);
+    setError("");
+    try {
+      await downloadPdf(`${queuePath}/${encodeURIComponent(profile.id)}/license`, "MediVance-License.pdf");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not download the license PDF.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function review(profile: ReviewProfile, status: "Approved" | "Rejected") {
     setSaving(true);
     setNotice("");
@@ -72,9 +86,14 @@ function VerificationQueue() {
     <section aria-labelledby="verification-heading" className="mt-6">
       <h2 id="verification-heading" className="text-xl font-bold">Specialist verification</h2>
       {profiles !== null && (
-        <Link href="/dashboard/admin/analytics" className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-brand-border px-4 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-brand-primary">
-          Analytics and transactions
-        </Link>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link href="/dashboard/admin/analytics" className={`inline-flex items-center ${secondary}`}>
+            Analytics and transactions
+          </Link>
+          <Link href="/dashboard/admin/accounts" className={`inline-flex items-center ${secondary}`}>
+            Account management
+          </Link>
+        </div>
       )}
       {notice && <p role="status" className="mt-3 font-semibold text-brand-primary">{notice}</p>}
       {error && <p role="alert" className="mt-3 rounded-lg bg-brand-accent p-3 text-sm">{error}</p>}
@@ -101,7 +120,14 @@ function VerificationQueue() {
                   <div><dt className="font-semibold">Fee and modes</dt><dd>৳{taka.format(profile.fee)} · {profile.modes.join(", ")}</dd></div>
                 </dl>
                 <div className="flex flex-wrap items-end gap-2">
-                  <button type="button" disabled={saving} onClick={() => void review(profile, "Approved")} className={primary}>
+                  {profile.documentUploadedAt ? (
+                    <button type="button" className={secondary} disabled={saving} onClick={() => void readLicense(profile)}>
+                      Download license PDF
+                    </button>
+                  ) : (
+                    <p className="w-full text-sm text-brand-muted">Waiting for the Operator’s license PDF.</p>
+                  )}
+                  <button type="button" disabled={saving || !profile.documentUploadedAt} onClick={() => void review(profile, "Approved")} className={primary}>
                     Approve
                   </button>
                   <button type="button" disabled={saving} onClick={() => void review(profile, "Rejected")} className={secondary}>
