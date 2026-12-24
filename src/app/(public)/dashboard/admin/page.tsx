@@ -71,6 +71,11 @@ function VerificationQueue() {
   return (
     <section aria-labelledby="verification-heading" className="mt-6">
       <h2 id="verification-heading" className="text-xl font-bold">Specialist verification</h2>
+      {profiles !== null && (
+        <Link href="/dashboard/admin/analytics" className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-brand-border px-4 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-brand-primary">
+          Analytics and transactions
+        </Link>
+      )}
       {notice && <p role="status" className="mt-3 font-semibold text-brand-primary">{notice}</p>}
       {error && <p role="alert" className="mt-3 rounded-lg bg-brand-accent p-3 text-sm">{error}</p>}
       {profiles === null && !error && <p role="status" className="mt-3 text-brand-muted">Loading review queue…</p>}

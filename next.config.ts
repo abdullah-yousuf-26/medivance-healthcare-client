@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
         destination: `${apiUrl}/api/operator/:path*`,
       },
       {
+        source: "/api/analytics/:path*",
+        destination: `${apiUrl}/api/analytics/:path*`,
+      },
+      {
         source: "/api/admin/:path*",
         destination: `${apiUrl}/api/admin/:path*`,
       },

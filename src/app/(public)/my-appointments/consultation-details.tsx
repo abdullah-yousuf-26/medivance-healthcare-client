@@ -13,6 +13,7 @@ export default function ConsultationDetails({ appointment }: { appointment: Appo
   const [error, setError] = useState("");
   const path = `/api/patient/consultations/${encodeURIComponent(appointment.id)}`;
   const canEdit = appointment.status === "Pending" || appointment.status === "Confirmed";
+  const canRate = appointment.status === "Completed";
 
   async function saveSymptoms(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,6 +35,26 @@ export default function ConsultationDetails({ appointment }: { appointment: Appo
     }
   }
 
+  async function saveRating(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    setNotice("");
+    setError("");
+
+    try {
+      await authenticatedRequest(`${path}/rating`, {
+        method: "PUT",
+        body: JSON.stringify({ rating: Number(form.get("rating")) }),
+      });
+      setNotice("Rating saved.");
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Could not save your rating.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function download(kind: "notes" | "prescription") {
     setBusy(true);
     setError("");
@@ -46,7 +67,7 @@ export default function ConsultationDetails({ appointment }: { appointment: Appo
     }
   }
 
-  if (!canEdit && !appointment.notesAvailable && !appointment.prescriptionAvailable) return null;
+  if (!canEdit && !canRate && !appointment.notesAvailable && !appointment.prescriptionAvailable) return null;
 
   return (
     <div className="mt-4 border-t border-brand-border pt-4">
@@ -84,6 +105,18 @@ export default function ConsultationDetails({ appointment }: { appointment: Appo
             </button>
           )}
         </div>
+      )}
+      {canRate && (
+        <form method="post" onSubmit={saveRating} className="mt-3 flex flex-wrap items-end gap-3">
+          <label className="text-sm font-semibold">
+            Rate this consultation
+            <select name="rating" required defaultValue={appointment.rating ?? ""} className="mt-1.5 block rounded-lg border border-brand-border bg-white px-3 py-2 font-normal focus:outline-2 focus:outline-brand-primary">
+              <option value="" disabled>Choose a rating</option>
+              {[1, 2, 3, 4, 5].map((score) => <option key={score} value={score}>{score} out of 5</option>)}
+            </select>
+          </label>
+          <button type="submit" className={buttonClass} disabled={busy}>Save rating</button>
+        </form>
       )}
       {notice && <p role="status" className="mt-3 text-sm text-brand-primary">{notice}</p>}
       {error && <p role="alert" className="mt-3 text-sm">{error}</p>}

@@ -10,6 +10,7 @@ export type Appointment = {
   mode: "Online" | "In person";
   status: "Pending" | "Confirmed" | "In progress" | "Completed" | "Cancelled";
   symptoms?: string;
+  rating?: number;
   notesAvailable?: boolean;
   prescriptionAvailable?: boolean;
   paymentStatus?: "In progress" | "Paid" | "Review";
