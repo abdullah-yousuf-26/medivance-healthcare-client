@@ -1,5 +1,7 @@
 import Link from "next/link";
 import FeaturedSpecialists from "./featured-specialists";
+import PatientTestimonials from "./patient-testimonials";
+import TrustMetrics from "./trust-metrics";
 
 const departments = [
   { name: "Cardiology", description: "Care for the heart and blood vessels." },
@@ -130,6 +132,8 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      <TrustMetrics />
+      <PatientTestimonials />
     </>
   );
 }
