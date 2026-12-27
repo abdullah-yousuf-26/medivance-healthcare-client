@@ -5,6 +5,7 @@ export const publicLinks = [
   { href: "/specialists", label: "Find Specialists" },
   { href: "/#departments", label: "Departments" },
   { href: "/#how-it-works", label: "How It Works" },
+  { href: "/health-assistant", label: "AI Health Assistant" },
 ];
 
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {

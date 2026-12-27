@@ -35,6 +35,11 @@ async function AccountDetails() {
           {dashboard.label}
         </Link>
       )}
+      <p className="mt-3">
+        <Link href="/profile" className="rounded-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-primary">
+          Profile settings
+        </Link>
+      </p>
       <SignOutButton />
     </>
   );
