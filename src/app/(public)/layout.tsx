@@ -3,6 +3,12 @@ import type { ReactNode } from "react";
 import SiteHeader from "./site-header";
 import { Brand, publicLinks } from "./site-navigation";
 
+const footerLinks = [
+  ...publicLinks,
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
@@ -33,8 +39,11 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
               </p>
             </div>
 
-            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
-              {publicLinks.map(({ href, label }) => (
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap gap-x-5 gap-y-3"
+            >
+              {footerLinks.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}

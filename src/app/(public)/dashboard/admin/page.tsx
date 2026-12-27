@@ -93,6 +93,9 @@ function VerificationQueue() {
           <Link href="/dashboard/admin/accounts" className={`inline-flex items-center ${secondary}`}>
             Account management
           </Link>
+          <Link href="/dashboard/admin/support" className={`inline-flex items-center ${secondary}`}>
+            Support tickets
+          </Link>
         </div>
       )}
       {notice && <p role="status" className="mt-3 font-semibold text-brand-primary">{notice}</p>}

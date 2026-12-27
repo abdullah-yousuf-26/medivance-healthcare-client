@@ -43,6 +43,10 @@ const nextConfig: NextConfig = {
         source: "/api/profile/:path*",
         destination: `${apiUrl}/api/profile/:path*`,
       },
+      {
+        source: "/api/support",
+        destination: `${apiUrl}/api/support`,
+      },
     ];
   },
 };
