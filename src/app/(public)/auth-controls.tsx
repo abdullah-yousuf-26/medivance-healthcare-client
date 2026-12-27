@@ -116,7 +116,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   );
 }
 
-export function SignOutButton() {
+export function SignOutButton({ onSignedOut }: { onSignedOut?: () => void }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -131,6 +131,7 @@ export function SignOutButton() {
         setError(error.message || "Logout failed. Try again.");
         return;
       }
+      onSignedOut?.();
       router.replace("/login");
       router.refresh();
     } catch {
@@ -141,9 +142,14 @@ export function SignOutButton() {
   }
 
   return (
-    <div className="mt-6">
+    <div className={onSignedOut ? "border-t border-brand-border p-2" : "mt-6"}>
       {error && <p role="alert" className="mb-3 text-sm">{error}</p>}
-      <button type="button" onClick={signOut} disabled={pending} className={buttonClass}>
+      <button
+        type="button"
+        onClick={signOut}
+        disabled={pending}
+        className={onSignedOut ? linkClass + " w-full justify-start disabled:opacity-60" : buttonClass}
+      >
         {pending ? "Logging out…" : "Log out"}
       </button>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { authenticatedRequest } from "../../../lib/authenticated-api";
 import { authClient } from "../../../lib/auth-client";
@@ -21,6 +22,7 @@ const buttonClass = "min-h-11 rounded-lg bg-brand-primary px-4 text-sm font-semi
 const linkClass = "rounded-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-brand-primary";
 
 function ProfileForm() {
+  const router = useRouter();
   const fileInput = useRef<HTMLInputElement>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
@@ -55,6 +57,7 @@ function ProfileForm() {
       });
       setProfile(saved);
       setNotice("Profile saved.");
+      router.refresh();
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Could not save your profile.");
     } finally {
@@ -86,6 +89,7 @@ function ProfileForm() {
       setFailedPhoto(null);
       if (fileInput.current) fileInput.current.value = "";
       setNotice("Profile photo updated.");
+      router.refresh();
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Could not upload your photo.");
     } finally {
