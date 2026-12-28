@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FeaturedSpecialists from "./featured-specialists";
+import HomeHero from "./home-hero";
 import PatientTestimonials from "./patient-testimonials";
 import TrustMetrics from "./trust-metrics";
 
@@ -27,31 +28,7 @@ const consultationOptions = [
 export default function Home() {
   return (
     <>
-      <section
-        aria-labelledby="home-heading"
-        className="rounded-3xl border border-brand-border bg-linear-to-br from-white to-brand-accent px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20"
-      >
-        <h1 id="home-heading" className="max-w-3xl text-4xl leading-tight font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-          Specialist care, <span className="text-brand-primary">online or in person</span>
-        </h1>
-        <p className="mt-5 max-w-lg leading-relaxed text-brand-muted sm:text-lg">
-          Meet with a medical specialist by video or visit a clinic, whichever fits your needs and schedule.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href="#departments"
-            className="inline-flex min-h-11 items-center rounded-xl bg-brand-primary px-5 py-3 text-sm font-semibold text-white hover:bg-brand-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
-          >
-            Browse departments
-          </a>
-          <a
-            href="#consultation-options"
-            className="rounded-sm text-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
-          >
-            View consultation options
-          </a>
-        </div>
-      </section>
+      <HomeHero departments={departments.map(({ name }) => name)} />
 
       <FeaturedSpecialists />
 

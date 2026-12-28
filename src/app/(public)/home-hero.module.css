@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    animation: move-in 450ms ease-out;
+  }
+
+  .photo {
+    animation: settle-photo 700ms ease-out;
+  }
+}
+
+@keyframes move-in {
+  from {
+    transform: translateY(12px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes settle-photo {
+  from {
+    transform: scale(1.045);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
