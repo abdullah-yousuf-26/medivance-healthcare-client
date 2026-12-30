@@ -36,49 +36,73 @@ async function loadMetrics(): Promise<Metrics | null> {
 
 async function MetricCards() {
   const data = await loadMetrics();
+
   if (!data) {
-    return <p className="mt-4 text-sm text-brand-muted">Trust metrics are temporarily unavailable.</p>;
+    return (
+      <p className="text-center text-sm text-brand-muted">
+        Trust metrics are temporarily unavailable.
+      </p>
+    );
   }
 
-  const counts = [
-    { label: "Completed consultations", value: countFormat.format(data.completedConsultations) },
-    { label: "Verified specialists", value: countFormat.format(data.verifiedSpecialists) },
+  const metrics = [
+    {
+      label: "Completed consultations",
+      value: countFormat.format(data.completedConsultations),
+      accent: "decoration-emerald-500",
+    },
+    {
+      label: "Verified specialists",
+      value: countFormat.format(data.verifiedSpecialists),
+      accent: "decoration-sky-500",
+    },
+    {
+      label: "Average patient rating",
+      value: data.averageRating === null ? (
+        <>
+          <span aria-hidden="true">—</span>
+          <span className="sr-only">Awaiting ratings</span>
+        </>
+      ) : (
+        <>
+          {ratingFormat.format(data.averageRating)}
+          <span className="ml-1 text-2xl">/ 5</span>
+        </>
+      ),
+      accent: "decoration-indigo-500",
+    },
   ];
 
   return (
-    <dl className="mt-5 grid gap-4 sm:grid-cols-3">
-      {counts.map(({ label, value }) => (
-        <div key={label} className="rounded-2xl border border-brand-border bg-white p-5 sm:p-6">
-          <dt className="text-sm font-semibold text-brand-muted">{label}</dt>
-          <dd className="mt-2 font-heading text-3xl font-extrabold tabular-nums text-brand-primary sm:text-4xl">{value}</dd>
+    <dl className="grid gap-9 py-4 text-center sm:grid-cols-3">
+      {metrics.map(({ label, value, accent }) => (
+        <div key={label} className="flex flex-col items-center">
+          <dt className="mt-4 text-base text-brand-muted">{label}</dt>
+          <dd className="order-first text-5xl font-extrabold leading-none tabular-nums text-brand-ink lg:text-6xl">
+            <span className={`underline decoration-4 underline-offset-8 ${accent}`}>
+              {value}
+            </span>
+          </dd>
         </div>
       ))}
-      <div className="rounded-2xl border border-brand-border bg-white p-5 sm:p-6">
-        <dt className="text-sm font-semibold text-brand-muted">Average patient rating</dt>
-        <dd className="mt-2">
-          {data.averageRating === null ? (
-            <span className="font-heading text-xl font-bold text-brand-primary">Awaiting ratings</span>
-          ) : (
-            <>
-              <span className="font-heading text-3xl font-extrabold tabular-nums text-brand-primary sm:text-4xl">
-                {ratingFormat.format(data.averageRating)} <span className="text-xl">/ 5</span>
-              </span>
-              <span className="mt-1 block text-sm text-brand-muted">
-                From {countFormat.format(data.ratingCount)} {data.ratingCount === 1 ? "rating" : "ratings"}
-              </span>
-            </>
-          )}
-        </dd>
-      </div>
     </dl>
   );
 }
 
 export default function TrustMetrics() {
   return (
-    <section aria-labelledby="trust-metrics-heading" className="mt-12 sm:mt-16">
-      <h2 id="trust-metrics-heading" className="text-2xl font-extrabold sm:text-3xl">MediVance in numbers</h2>
-      <Suspense fallback={<p role="status" className="mt-4 text-sm text-brand-muted">Loading trust metrics…</p>}>
+    <section aria-labelledby="trust-metrics-heading">
+      <h2 id="trust-metrics-heading" className="sr-only">
+        MediVance in numbers
+      </h2>
+
+      <Suspense
+        fallback={
+          <p role="status" className="text-center text-sm text-brand-muted">
+            Loading trust metrics…
+          </p>
+        }
+      >
         <MetricCards />
       </Suspense>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
+import styles from "./medivance-home.module.css";
 
 const testimonials = [
   {
@@ -17,59 +18,93 @@ const testimonials = [
   },
 ];
 
-const buttonClass = "min-h-11 rounded-lg border border-brand-border bg-white px-4 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
+const buttonClass =
+  "min-h-11 rounded-full border border-brand-border bg-white px-5 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
 
 export default function PatientTestimonials() {
-  const [selected, setSelected] = useState(0);
-  const total = testimonials.length;
+  const trackRef = useRef<HTMLUListElement>(null);
 
   function move(direction: -1 | 1) {
-    setSelected((current) => (current + direction + total) % total);
+    const track = trackRef.current;
+    if (!track) return;
+
+    const total = testimonials.length;
+    const step = (track.scrollWidth - track.clientWidth) / (total - 1);
+    if (step <= 0) return;
+
+    const current = Math.round(track.scrollLeft / step);
+    const next = (current + direction + total) % total;
+
+    track.scrollTo({ left: next * step });
   }
 
   return (
-    <section aria-labelledby="testimonials-heading" aria-roledescription="carousel" className="mt-12 rounded-3xl border border-brand-border bg-brand-accent/50 p-5 sm:mt-16 sm:p-8">
-      <h2 id="testimonials-heading" className="text-2xl font-extrabold sm:text-3xl">Patient testimonials</h2>
-      <p className="mt-2 text-sm text-brand-muted">Illustrative testimonials for the MediVance demo.</p>
+    <section aria-labelledby="testimonials-heading">
+      <h2 id="testimonials-heading" className={styles.sectionHeading + " text-center"}>
+        Patient testimonials
+      </h2>
 
-      <div id="testimonial-slides" className="mt-5 overflow-hidden rounded-2xl border border-brand-border bg-white">
-        <div
-          className="flex transition-transform duration-300 motion-reduce:transition-none"
-          style={{ transform: "translateX(-" + selected * 100 + "%)" }}
+      <p className="mt-2 text-center text-sm text-brand-muted">
+        Illustrative testimonials for the MediVance demo.
+      </p>
+
+      <ul
+        id="testimonial-track"
+        ref={trackRef}
+        className="mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3 motion-reduce:scroll-auto md:grid md:grid-cols-3 md:gap-5 md:overflow-visible lg:gap-6"
+      >
+        {testimonials.map(({ topic, quote }) => (
+          <li key={topic} className="w-full min-w-0 flex-none snap-start md:w-auto">
+            <article className="group h-full rounded-2xl border border-brand-border border-t-4 border-t-teal-200 bg-white p-6 shadow-sm hover:border-t-teal-300 hover:bg-[#154e65] hover:shadow-lg motion-safe:transition motion-safe:duration-300 lg:p-8">
+              <div className="mb-5 flex items-start justify-between gap-4">
+                <span
+                  role="img"
+                  aria-label="Illustrative rating of 5 out of 5"
+                  className="text-lg tracking-[0.16em] text-amber-700 group-hover:text-amber-300 motion-safe:transition-colors motion-safe:duration-300"
+                >
+                  ★★★★★
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="text-5xl leading-none text-teal-700 group-hover:text-teal-100 motion-safe:transition-colors motion-safe:duration-300"
+                >
+                  “
+                </span>
+              </div>
+
+              <h3 className="mb-3 text-lg font-bold text-brand-ink group-hover:text-white motion-safe:transition-colors motion-safe:duration-300">
+                {topic}
+              </h3>
+
+              <blockquote className="leading-relaxed text-brand-muted group-hover:text-white motion-safe:transition-colors motion-safe:duration-300">
+                <p>{quote}</p>
+              </blockquote>
+            </article>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-3 flex justify-center gap-2 md:hidden">
+        <button
+          type="button"
+          className={buttonClass}
+          aria-label="Previous testimonial"
+          aria-controls="testimonial-track"
+          onClick={() => move(-1)}
         >
-          {testimonials.map(({ topic, quote }, index) => (
-            <div
-              key={topic}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={(index + 1) + " of " + total}
-              aria-hidden={selected !== index}
-              className="w-full shrink-0 px-5 py-6 sm:px-8 sm:py-8"
-            >
-              <figure className="max-w-3xl">
-                <blockquote className="font-heading text-lg font-semibold leading-relaxed text-brand-ink sm:text-2xl">
-                  <p>“{quote}”</p>
-                </blockquote>
-                <figcaption className="mt-4 text-sm font-semibold text-brand-primary">{topic}</figcaption>
-              </figure>
-            </div>
-          ))}
-        </div>
-      </div>
+          Previous
+        </button>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-brand-muted tabular-nums" aria-live="polite" aria-atomic="true">
-          {selected + 1} of {total}
-          <span className="sr-only">{". " + testimonials[selected].quote}</span>
-        </p>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Previous testimonial" aria-controls="testimonial-slides" onClick={() => move(-1)} className={buttonClass}>
-            Previous
-          </button>
-          <button type="button" aria-label="Next testimonial" aria-controls="testimonial-slides" onClick={() => move(1)} className={buttonClass}>
-            Next
-          </button>
-        </div>
+        <button
+          type="button"
+          className={buttonClass}
+          aria-label="Next testimonial"
+          aria-controls="testimonial-track"
+          onClick={() => move(1)}
+        >
+          Next
+        </button>
       </div>
     </section>
   );

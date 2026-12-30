@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 
+
 export const metadata: Metadata = {
   title: "MediVance Healthcare",
   description: "Specialist consultations online and in person.",

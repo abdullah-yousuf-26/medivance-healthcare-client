@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import cardStyles from "../medivance-home.module.css";
+import SpecialistCard, { type SpecialistCardData } from "../specialist-card";
+import styles from "./specialist-directory.module.css";
 
 export const metadata: Metadata = {
   title: "Find Specialists | MediVance Healthcare",
 };
 
-type DirectoryOptions = { departments: string[]; cities: string[] };
-
-type Specialist = {
-  id: string;
-  name: string;
-  department: string;
-  city: string;
-  fee: number;
-  modes: string[];
+type DirectoryOptions = {
+  departments: string[];
+  cities: string[];
 };
 
 type DirectoryData = {
-  specialists: Specialist[];
+  specialists: SpecialistCardData[];
   total: number;
   page: number;
   totalPages: number;
@@ -35,9 +32,20 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-const fieldClass = "mt-1.5 w-full rounded-lg border border-brand-border bg-white px-3 py-2.5 text-sm font-normal text-brand-ink focus:outline-2 focus:outline-brand-primary";
-const outlineLink = "rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
-const feeFormat = new Intl.NumberFormat("en-BD");
+const emptyOptions: DirectoryOptions = { departments: [], cities: [] };
+const countFormat = new Intl.NumberFormat("en-BD");
+
+const fieldClass =
+  "min-h-11 w-full min-w-0 rounded-xl border border-brand-border bg-white px-3 text-sm font-normal text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
+
+const searchFieldClass =
+  "min-h-11 w-full min-w-0 rounded-full bg-brand-background px-4 text-sm text-brand-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
+
+const primaryButton =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-brand-primary px-5 text-sm font-semibold text-white hover:bg-brand-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
+
+const outlineButton =
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-brand-border bg-white px-4 text-sm font-semibold text-brand-primary hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
 
 async function loadDirectory(filters: URLSearchParams): Promise<DirectoryResult> {
   try {
@@ -51,17 +59,25 @@ async function loadDirectory(filters: URLSearchParams): Promise<DirectoryResult>
     });
 
     if (response.status === 400) {
-      const body = (await response.json()) as { options: DirectoryOptions; message: string };
-      return { options: body.options, error: body.message };
+      const body = (await response.json()) as {
+        options?: DirectoryOptions;
+        message?: string;
+      };
+
+      return {
+        options: body.options ?? emptyOptions,
+        error: body.message ?? "Check your filters and try again.",
+      };
     }
+
     if (!response.ok) throw new Error("Specialist request failed");
 
     const data = (await response.json()) as DirectoryData;
     return { options: data.options, data };
   } catch {
     return {
-      options: { departments: [], cities: [] },
-      error: "The specialist directory is unavailable. Check that the API is running, then refresh.",
+      options: emptyOptions,
+      error: "The specialist directory is temporarily unavailable. Refresh to try again.",
     };
   }
 }
@@ -70,8 +86,9 @@ async function Directory({ searchParams }: PageProps) {
   const incoming = await searchParams;
   const filters = new URLSearchParams();
 
-  for (const key of ["q", "department", "city", "minFee", "maxFee", "sort", "page"]) {
+  for (const key of ["q", "city", "department", "minFee", "maxFee", "sort", "page"]) {
     const value = incoming[key];
+
     if (typeof value === "string" && value.trim()) {
       filters.set(key, value.trim());
     }
@@ -80,131 +97,203 @@ async function Directory({ searchParams }: PageProps) {
   const { data, error, options } = await loadDirectory(filters);
 
   function pageHref(page: number) {
-    const nextFilters = new URLSearchParams(filters);
-    nextFilters.set("page", String(page));
-    return `/specialists?${nextFilters}`;
+    const next = new URLSearchParams(filters);
+    next.set("page", String(page));
+    return `/specialists?${next.toString()}`;
   }
+
+  const firstPage = data
+    ? Math.max(1, Math.min(data.page - 2, data.totalPages - 4))
+    : 1;
+
+  const pages = data
+    ? Array.from(
+        { length: Math.min(5, data.totalPages) },
+        (_, index) => firstPage + index,
+      )
+    : [];
 
   return (
     <>
-      <form
-        key={filters.toString()}
-        action="/specialists"
-        method="get"
-        className="rounded-2xl border border-brand-border bg-white p-5 sm:p-6"
-      >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="text-sm font-semibold">
-            Search
-            <input
-              type="search"
-              name="q"
-              maxLength={100}
-              defaultValue={filters.get("q") ?? ""}
-              placeholder="Name, department, or city"
-              className={fieldClass}
-            />
-          </label>
-          <div>
-            <label htmlFor="specialist-department" className="text-sm font-semibold">Department</label>
-            <select id="specialist-department" name="department" defaultValue={filters.get("department") ?? ""} className={fieldClass}>
-              <option value="">All departments</option>
-              {options.departments.map((department) => (
-                <option key={department} value={department}>{department}</option>
-              ))}
-            </select>
+      <form action="/specialists" method="get" key={filters.toString()}>
+        <header className={styles.hero}>
+          <div className={`${cardStyles.sectionInner} text-center`}>
+            <nav aria-label="Breadcrumb" className="mb-3 text-sm">
+              <Link href="/" className="font-semibold underline-offset-4 hover:underline">
+                Home
+              </Link>
+              <span aria-hidden="true" className="mx-2">/</span>
+              <span aria-current="page">Find specialists</span>
+            </nav>
+
+            <h1 className={cardStyles.sectionHeading}>Find specialists</h1>
+
+            <div className="mx-auto mt-6 grid max-w-3xl gap-2 rounded-3xl border border-brand-primary/30 bg-white p-2 shadow-md sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto] sm:rounded-full">
+              <label className="min-w-0">
+                <span className="sr-only">Search by name, department, or city</span>
+                <input
+                  type="search"
+                  name="q"
+                  maxLength={100}
+                  placeholder="Name, department, or city"
+                  defaultValue={filters.get("q") ?? ""}
+                  className={searchFieldClass}
+                />
+              </label>
+
+              <label className="min-w-0">
+                <span className="sr-only">City</span>
+                <select
+                  name="city"
+                  defaultValue={filters.get("city") ?? ""}
+                  className={searchFieldClass}
+                >
+                  <option value="">All cities</option>
+                  {options.cities.map((city) => (
+                    <option key={city} value={city}>{city}</option>
+                  ))}
+                </select>
+              </label>
+
+              <button type="submit" className={primaryButton}>Search</button>
+            </div>
           </div>
-          <div>
-            <label htmlFor="specialist-city" className="text-sm font-semibold">City</label>
-            <select id="specialist-city" name="city" defaultValue={filters.get("city") ?? ""} className={fieldClass}>
-              <option value="">All cities</option>
-              {options.cities.map((city) => (
-                <option key={city} value={city}>{city}</option>
-              ))}
-            </select>
+        </header>
+
+        <div className={`${cardStyles.sectionInner} pt-8`}>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="specialist-results-heading" className="text-lg font-extrabold text-brand-ink">
+              {data ? (
+                <>
+                  <span className="text-brand-primary">
+                    {countFormat.format(data.total)}
+                  </span>
+                  {" "}{data.total === 1 ? "specialist" : "specialists"} found
+                </>
+              ) : "Specialist results"}
+            </h2>
+
+            <label className="flex items-center gap-2 text-sm font-semibold text-brand-muted">
+              <span className="shrink-0">Sort by</span>
+              <select
+                name="sort"
+                defaultValue={filters.get("sort") ?? ""}
+                className={fieldClass}
+              >
+                <option value="">Name</option>
+                <option value="fee-asc">Fee (low to high)</option>
+                <option value="fee-desc">Fee (high to low)</option>
+              </select>
+            </label>
           </div>
-          <label className="text-sm font-semibold">
-            Minimum fee (৳)
-            <input type="number" name="minFee" min={0} max={9999999} defaultValue={filters.get("minFee") ?? ""} className={fieldClass} />
-          </label>
-          <label className="text-sm font-semibold">
-            Maximum fee (৳)
-            <input type="number" name="maxFee" min={0} max={9999999} defaultValue={filters.get("maxFee") ?? ""} className={fieldClass} />
-          </label>
-          <div>
-            <label htmlFor="specialist-sort" className="text-sm font-semibold">Sort by</label>
-            <select id="specialist-sort" name="sort" defaultValue={filters.get("sort") ?? ""} className={fieldClass}>
-              <option value="">Name</option>
-              <option value="fee-asc">Fee: low to high</option>
-              <option value="fee-desc">Fee: high to low</option>
-            </select>
+
+          <div className="mt-4 grid items-end gap-3 rounded-2xl border border-brand-border bg-white p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
+            <label className="grid gap-1.5 text-sm font-semibold">
+              Department
+              <select
+                name="department"
+                defaultValue={filters.get("department") ?? ""}
+                className={fieldClass}
+              >
+                <option value="">All departments</option>
+                {options.departments.map((department) => (
+                  <option key={department} value={department}>{department}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="grid gap-1.5 text-sm font-semibold">
+              Minimum fee (৳)
+              <input
+                type="number"
+                name="minFee"
+                min={0}
+                max={9999999}
+                defaultValue={filters.get("minFee") ?? ""}
+                className={fieldClass}
+              />
+            </label>
+
+            <label className="grid gap-1.5 text-sm font-semibold">
+              Maximum fee (৳)
+              <input
+                type="number"
+                name="maxFee"
+                min={0}
+                max={9999999}
+                defaultValue={filters.get("maxFee") ?? ""}
+                className={fieldClass}
+              />
+            </label>
+
+            <div className="flex flex-wrap gap-2">
+              <button type="submit" className={primaryButton}>Apply filters</button>
+              <Link href="/specialists" className={outlineButton}>Clear all</Link>
+            </div>
           </div>
-        </div>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <button type="submit" className="rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
-            Apply filters
-          </button>
-          <Link href="/specialists" className={outlineLink}>Reset filters</Link>
         </div>
       </form>
 
-      {error && <p role="alert" className="mt-6 rounded-xl bg-brand-accent p-4">{error}</p>}
-
-      {data && (
-        <section aria-label="Specialist results" className="mt-6">
-          <p className="mb-4 text-sm text-brand-muted">
-            {data.total} {data.total === 1 ? "specialist" : "specialists"} found
+      <div className={cardStyles.sectionInner}>
+        {error && (
+          <p role="alert" className="mt-5 rounded-xl bg-brand-accent p-4 text-sm">
+            {error}
           </p>
-          {data.specialists.length ? (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {data.specialists.map((specialist) => (
-                <li key={specialist.id} className="flex flex-col rounded-2xl border border-brand-border bg-white p-5">
-                  <p className="mb-2 text-sm font-semibold text-brand-primary">{specialist.department}</p>
-                  <h2 className="text-lg font-bold">{specialist.name}</h2>
-                  <p className="mt-1 text-sm text-brand-muted">{specialist.city}</p>
-                  <p className="mt-3 mb-4 text-sm text-brand-muted">{specialist.modes.join(" · ")}</p>
-                  <p className="mt-auto flex items-center justify-between gap-3 border-t border-brand-border pt-4 text-sm">
-                    <span>Consultation fee</span>
-                    <strong className="text-base text-brand-primary">৳{feeFormat.format(specialist.fee)}</strong>
-                  </p>
-                  <Link
-                    href={`/specialists/${encodeURIComponent(specialist.id)}`}
-                    className={`mt-4 inline-flex self-start ${outlineLink}`}
-                  >
-                    View profile<span className="sr-only">: {specialist.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="rounded-xl border border-brand-border bg-white p-4">
-              Try another search or reset your filters.
-            </p>
-          )}
+        )}
 
-          {data.totalPages > 1 && (
-            <nav aria-label="Specialist pages" className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              {data.page > 1 && <Link href={pageHref(data.page - 1)} className={outlineLink}>Previous</Link>}
-              <span className="text-sm">Page {data.page} of {data.totalPages}</span>
-              {data.page < data.totalPages && <Link href={pageHref(data.page + 1)} className={outlineLink}>Next</Link>}
-            </nav>
-          )}
-        </section>
-      )}
+        {data && (
+          <section aria-labelledby="specialist-results-heading" className="mt-6">
+            {data.specialists.length > 0 ? (
+              <ul className={cardStyles.specialistGrid}>
+                {data.specialists.map((specialist) => (
+                  <SpecialistCard key={specialist.id} specialist={specialist} />
+                ))}
+              </ul>
+            ) : (
+              <p className="rounded-2xl border border-brand-border bg-white p-6 text-brand-muted">
+                No specialists match these filters. Try another search or clear your filters.
+              </p>
+            )}
+
+            {data.totalPages > 1 && (
+              <nav aria-label="Specialist pages" className="mt-7 flex flex-wrap justify-center gap-2">
+                {data.page > 1 && (
+                  <Link href={pageHref(data.page - 1)} className={outlineButton}>Previous</Link>
+                )}
+
+                {pages.map((page) =>
+                  page === data.page ? (
+                    <span key={page} aria-current="page" className={primaryButton}>{page}</span>
+                  ) : (
+                    <Link key={page} href={pageHref(page)} className={outlineButton}>{page}</Link>
+                  ),
+                )}
+
+                {data.page < data.totalPages && (
+                  <Link href={pageHref(data.page + 1)} className={outlineButton}>Next</Link>
+                )}
+              </nav>
+            )}
+          </section>
+        )}
+      </div>
     </>
   );
 }
 
 export default function SpecialistsPage({ searchParams }: PageProps) {
   return (
-    <>
-      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Find specialists</h1>
-      <p className="mt-3 mb-7 text-brand-muted">
-        Browse sample profiles and consultation fees by department and city.
-      </p>
-      <Suspense fallback={<p role="status" className="text-brand-muted">Loading specialists…</p>}>
+    <div className={`${cardStyles.home} ${cardStyles.featured} pb-12`}>
+      <Suspense
+        fallback={
+          <div className={`${styles.hero} text-center`}>
+            <h1 className={cardStyles.sectionHeading}>Find specialists</h1>
+            <p role="status" className="mt-3">Loading specialists…</p>
+          </div>
+        }
+      >
         <Directory searchParams={searchParams} />
       </Suspense>
-    </>
+    </div>
   );
 }

@@ -4,6 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { readAccount } from "../../lib/load-account";
 import SiteHeader from "./site-header";
 import { Brand, publicLinks } from "./site-navigation";
+import "./medivance-redesign.css";
 
 const footerLinks = [
   ...publicLinks,
@@ -31,7 +32,7 @@ function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
         <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <Brand />
+            <Brand showLogo />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-brand-muted">
               For medical advice, speak with a qualified healthcare professional.
             </p>

@@ -1,6 +1,7 @@
-import Link from "next/link";
+import DepartmentCarousel from "./department-carousel";
 import FeaturedSpecialists from "./featured-specialists";
 import HomeHero from "./home-hero";
+import styles from "./medivance-home.module.css";
 import PatientTestimonials from "./patient-testimonials";
 import TrustMetrics from "./trust-metrics";
 
@@ -27,90 +28,69 @@ const consultationOptions = [
 
 export default function Home() {
   return (
-    <>
+    <div className={styles.home + " medi-home"}>
       <HomeHero departments={departments.map(({ name }) => name)} />
 
       <FeaturedSpecialists />
 
-      <section
-        id="departments"
-        tabIndex={-1}
-        aria-labelledby="departments-heading"
-        className="mt-12 scroll-mt-24 sm:mt-16"
-      >
-        <h2 id="departments-heading" className="text-2xl font-extrabold sm:text-3xl">
-          Browse by department
-        </h2>
-        <ul className="mt-5 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {departments.map(({ name, description }) => (
-            <li key={name}>
-              <details name="departments" className="group rounded-2xl border border-brand-border bg-white">
-                <summary className="flex min-h-20 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 font-heading font-bold hover:bg-brand-accent/50 focus-visible:outline-2 focus-visible:outline-brand-primary [&::-webkit-details-marker]:hidden">
-                  {name}
-                  <span
-                    aria-hidden="true"
-                    className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-accent leading-none text-brand-primary group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <div className="px-4 pb-4 text-sm leading-relaxed text-brand-muted">
-                  <p>{description}</p>
-                  <Link
-                    href={{ pathname: "/specialists", query: { department: name } }}
-                    className="mt-2 inline-block rounded-sm font-semibold text-brand-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
-                  >
-                    Find specialists<span className="sr-only"> in {name}</span>
-                  </Link>
-                </div>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <DepartmentCarousel departments={departments} />
 
       <section
         id="how-it-works"
         tabIndex={-1}
         aria-labelledby="booking-heading"
-        className="mt-12 scroll-mt-24 rounded-3xl bg-brand-accent px-5 py-8 sm:mt-16 sm:px-8 sm:py-10"
+        className={styles.section + " " + styles.booking + " scroll-mt-24"}
       >
-        <h2 id="booking-heading" className="text-2xl font-extrabold sm:text-3xl">
-          How it works
-        </h2>
-        <ol className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {bookingSteps.map(({ title, description }, index) => (
-            <li key={title}>
-              <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg bg-brand-primary font-bold text-white">
-                {index + 1}
-              </span>
-              <h3 className="mt-3 font-bold">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-brand-muted">{description}</p>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.sectionInner}>
+          <h2 id="booking-heading" className={styles.sectionHeading}>
+            How it works
+          </h2>
+          <ol className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {bookingSteps.map(({ title, description }, index) => (
+              <li key={title} className={styles.bookingStep}>
+                <span aria-hidden="true" className={styles.stepNumber}>
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 font-bold">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-indigo-100">{description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section
         id="consultation-options"
         tabIndex={-1}
         aria-labelledby="consultation-heading"
-        className="mt-12 scroll-mt-24 sm:mt-16"
+        className={styles.section + " " + styles.consultations + " scroll-mt-24"}
       >
-        <h2 id="consultation-heading" className="text-2xl font-extrabold sm:text-3xl">
-          Consultation options
-        </h2>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-          {consultationOptions.map(({ title, description }) => (
-            <li key={title} className="rounded-2xl border border-brand-border bg-white p-6">
-              <h3 className="text-lg font-bold text-brand-primary">{title}</h3>
-              <p className="mt-2 leading-relaxed text-brand-muted">{description}</p>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.sectionInner}>
+          <h2 id="consultation-heading" className={styles.sectionHeading}>
+            Consultation options
+          </h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {consultationOptions.map(({ title, description }) => (
+              <li key={title} className={styles.consultationCard + " rounded-2xl bg-white p-6"}>
+                <h3 className="text-lg font-bold text-brand-primary">{title}</h3>
+                <p className="mt-2 leading-relaxed text-brand-muted">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-      <TrustMetrics />
-      <PatientTestimonials />
-    </>
+      <div className={styles.section + " " + styles.feedback}>
+        <div className={styles.sectionInner + " grid gap-12 lg:gap-16"}>
+          <PatientTestimonials />
+          <TrustMetrics />
+        </div>
+      </div>
+
+      <div className={styles.section + " " + styles.feedback}>
+        <div className={styles.sectionInner}>
+          
+        </div>
+      </div>
+    </div>
   );
 }

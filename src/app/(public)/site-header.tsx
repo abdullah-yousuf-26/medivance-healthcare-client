@@ -107,7 +107,7 @@ export default function SiteHeader({ account, loading = false }: { account: Head
     <>
       <header ref={header} className="sticky top-0 z-20 border-b border-brand-border bg-brand-background/95 backdrop-blur">
         <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 sm:px-8 lg:flex lg:gap-x-4">
-          <Brand onNavigate={closePanel} />
+          <Brand showLogo onNavigate={closePanel} />
 
           <div className="flex items-center justify-end gap-2 lg:order-3">
             {account && links ? (

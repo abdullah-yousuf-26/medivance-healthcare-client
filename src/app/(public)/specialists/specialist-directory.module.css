@@ -1,0 +1,13 @@
+.hero {
+  padding-block: clamp(2.5rem, 5.5vw, 5rem);
+  border-bottom: 1px solid #9cccf4;
+  color: #14284d;
+  background:
+    linear-gradient(to right, #ffffff50 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, #ffffff50 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(115deg, #d4f1ff 0%, #78b5ef 100%);
+}
+
+.hero nav a {
+  color: #173e74;
+}

@@ -1,0 +1,262 @@
+/* Theme for all pages inside the public layout, including signed-in routes. */
+#main-content {
+  --color-brand-primary: #244ea6;
+  --color-brand-primary-hover: #193b83;
+  --color-brand-accent: #e1edff;
+  --color-brand-background: #f4f7fc;
+  --color-brand-ink: #152641;
+  --color-brand-muted: #4d5f77;
+  --color-brand-border: #d1deef;
+  color: var(--color-brand-ink);
+}
+
+#main-content:not(:has(> .medi-home)) {
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse 85% 23rem at top center, #eaf2ff, transparent);
+}
+
+#main-content:not(:has(> .medi-home)) h1 {
+  border-inline-start: 0.24rem solid var(--color-brand-primary);
+  padding-inline-start: 0.75rem;
+  color: var(--color-brand-ink);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+#main-content :where(article, section, li, div, details, form, dl)[class~="bg-white"][class~="border-brand-border"] {
+  box-shadow: 0 16px 30px -26px #203e71;
+}
+
+#main-content:not(:has(> .medi-home)) :where(button, a)[class~="bg-brand-primary"] {
+  box-shadow: 0 6px 12px -8px #14377e;
+}
+
+#main-content:not(:has(> .medi-home)) :where(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--color-brand-primary);
+}
+
+#main-content:not(:has(> .medi-home)) :where(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Homepage sections follow the same order as the current site. */
+.medi-home {
+  --home-section-gap: clamp(2.75rem, 7vw, 5rem);
+}
+
+.medi-home-section {
+  margin-block-start: var(--home-section-gap);
+}
+
+.medi-section-heading {
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  line-height: 1.14;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.medi-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.75rem);
+  padding: clamp(1.25rem, 5vw, 3.75rem);
+  border-radius: 1.75rem;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 92% 18%, #397bc0 0%, transparent 52%),
+    linear-gradient(145deg, #132653 12%, #234f9d 75%);
+}
+
+.medi-hero-content {
+  min-width: 0;
+}
+
+.medi-hero h1 {
+  font-size: clamp(2.35rem, 5.5vw, 4.4rem);
+  line-height: 1.03;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.medi-hero h1 span {
+  display: block;
+  color: #c2efff;
+}
+
+.medi-hero-visual {
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid #d5edff73;
+  border-radius: 1.4rem;
+  background: #d9edff22;
+}
+
+.medi-hero-link,
+.medi-text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.medi-hero-link {
+  color: #e1f7ff;
+}
+
+.medi-text-link {
+  color: var(--color-brand-primary);
+}
+
+.medi-hero-link:focus-visible,
+.medi-text-link:focus-visible,
+.medi-search-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.medi-search-fields {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 1.1rem;
+  background: #fff;
+  color: var(--color-brand-ink);
+}
+
+.medi-search-field {
+  min-width: 0;
+  padding: 0.25rem 0.625rem 0.15rem;
+  border: 1px solid var(--color-brand-border);
+  border-radius: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.medi-search-button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--color-brand-primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.medi-search-button:focus-visible {
+  outline-color: var(--color-brand-primary);
+}
+
+.medi-search-button:hover:enabled {
+  background: var(--color-brand-primary-hover);
+}
+
+.medi-search-button:disabled {
+  opacity: 0.65;
+}
+
+.medi-image {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  aspect-ratio: 2 / 1;
+  background:
+    linear-gradient(135deg, #e9f1ff 0%, #d7e7fb 55%, #d9f3f4 100%);
+}
+
+.medi-image--hero {
+  aspect-ratio: 5 / 4;
+  border-radius: 0.95rem;
+  background:
+    radial-gradient(circle at 65% 28%, #bfdfff 0%, transparent 60%),
+    linear-gradient(155deg, #eff7ff, #9dc4ea);
+}
+
+.medi-image-initials {
+  display: grid;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  place-items: center;
+  padding-inline: 0.5rem;
+  border: 1px solid #fff;
+  border-radius: 1rem;
+  background: #f8fbffb3;
+  color: #244891;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.medi-image--hero .medi-image-initials {
+  min-width: 4.5rem;
+  min-height: 4.5rem;
+  border-radius: 1.3rem;
+  font-size: 2.5rem;
+}
+
+.medi-image img {
+  z-index: 1;
+}
+
+.medi-featured,
+.medi-booking,
+.medi-feedback {
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+  border-radius: 1.5rem;
+}
+
+.medi-featured,
+.medi-feedback {
+  background: linear-gradient(135deg, #eef4ff, #f0f7fc);
+}
+
+.medi-booking {
+  background: linear-gradient(135deg, #182c55, #224371);
+  color: #fff;
+}
+
+.medi-feedback > section {
+  margin-top: 0;
+}
+
+.medi-feedback > section + section {
+  margin-top: 1.75rem;
+  background: #ffffff8c;
+}
+
+@media (min-width: 34rem) {
+  .medi-search-fields {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  }
+}
+
+@media (min-width: 57rem) {
+  .medi-hero {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.85fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .medi-hero-content,
+  .medi-hero-visual {
+    animation: medi-hero-enter 500ms ease-out both;
+  }
+}
+
+@keyframes medi-hero-enter {
+  from {
+    transform: translateY(0.55rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
